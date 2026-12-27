@@ -4,6 +4,7 @@
 
 > 中文简介：给 npm 项目做「依赖供应链体检」的命令行工具——许可证风险、维护状态、疑似仿冒包（typosquatting）检测，并导出 CycloneDX SBOM。零依赖、纯本地运行，不上传任何项目数据。面向欧盟 CRA / SBOM 合规场景。
 
+[![CI](https://github.com/taichou1/dep-vitals/actions/workflows/ci.yml/badge.svg)](https://github.com/taichou1/dep-vitals/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## Why
@@ -17,7 +18,7 @@
 
 ## Status
 
-**v0.0.1 — walking skeleton.** Lockfile parsing, registry metadata checks, license bucketing, staleness/deprecation detection, a naive typosquat heuristic and minimal CycloneDX output work today. See [docs/ROADMAP.md](docs/ROADMAP.md) for the 3-month plan toward v0.1. Feedback and issues welcome — especially false positives.
+**v0.1.0 — first usable release.** Lockfile parsing, SPDX-expression license analysis, download-aware staleness detection, popularity-aware typosquat heuristics and CycloneDX 1.5 SBOM export. Benchmarked on axios/express/hexo (1,797 locked packages): 30 findings, all registry-confirmed deprecations, zero false positives in the typosquat check — see the published [baseline](docs/BASELINE-2026-12-27.md) and [re-test](docs/M1-PROGRESS-2026-12-27.md). Known limits: npm only, seed-list typosquat model, no CVE data (complements `npm audit`), no tarball license fallback yet. Feedback and issues welcome — especially false positives. Roadmap: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Usage
 
@@ -37,7 +38,7 @@ node bin/dep-vitals.js --fail-on warn          # stricter CI gate
 
 Exit codes: `0` clean (per `--fail-on`), `1` findings at/above threshold, `2` error.
 
-## Checks (v0.0.2-dev, M1 in progress)
+## Checks (v0.1.0)
 
 | Check | What it does | Severity |
 |---|---|---|

@@ -1,6 +1,6 @@
 {
   "name": "dep-vitals",
-  "version": "0.0.2-dev",
+  "version": "0.1.0",
   "description": "Zero-dependency supply-chain health check for npm projects: licenses, maintenance, typosquatting and CycloneDX SBOM. Local-only, no telemetry.",
   "type": "module",
   "bin": {
@@ -27,6 +27,11 @@
     "zero-dependency"
   ],
   "license": "MIT",
+  "author": "taichou1",
+  "homepage": "https://github.com/taichou1/dep-vitals#readme",
+  "bugs": {
+    "url": "https://github.com/taichou1/dep-vitals/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/taichou1/dep-vitals"

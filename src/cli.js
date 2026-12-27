@@ -41,7 +41,7 @@ export async function run(argv) {
   });
 
   if (values.help) { console.log(HELP); return; }
-  if (values.version) { console.log("0.0.2-dev"); return; }
+  if (values.version) { console.log("0.1.0"); return; }
   if (!["console", "json", "markdown"].includes(values.format)) {
     throw new Error(`unknown format "${values.format}"`);
   }
