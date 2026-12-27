@@ -1,0 +1,40 @@
+{
+  "name": "dep-vitals",
+  "version": "0.0.1",
+  "description": "Zero-dependency supply-chain health check for npm projects: licenses, maintenance, typosquatting and CycloneDX SBOM. Local-only, no telemetry.",
+  "type": "module",
+  "bin": {
+    "dep-vitals": "bin/dep-vitals.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/dep-vitals.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "supply-chain",
+    "sbom",
+    "cyclonedx",
+    "license",
+    "audit",
+    "security",
+    "npm",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taichou1/dep-vitals"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ]
+}

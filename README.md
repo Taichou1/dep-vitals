@@ -1,0 +1,76 @@
+# dep-vitals
+
+**Supply-chain health check for npm projects. Zero dependencies. Local-only. No telemetry.**
+
+> 中文简介：给 npm 项目做「依赖供应链体检」的命令行工具——许可证风险、维护状态、疑似仿冒包（typosquatting）检测，并导出 CycloneDX SBOM。零依赖、纯本地运行，不上传任何项目数据。面向欧盟 CRA / SBOM 合规场景。
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+## Why
+
+`npm audit` only checks known CVEs. Commercial scanners (Snyk, Socket) are SaaS: your dependency graph leaves your machine, and the useful features sit behind paywalls. **dep-vitals runs entirely on your machine, has zero runtime dependencies itself** (a supply-chain tool shouldn't drag in 200 packages), and answers the questions auditors and the EU Cyber Resilience Act actually ask:
+
+- What licenses am I shipping, and are they compatible?
+- Which dependencies are abandoned or deprecated?
+- Did a typosquatted package sneak into my lockfile?
+- Can I produce a machine-readable SBOM (CycloneDX 1.5)?
+
+## Status
+
+**v0.0.1 — walking skeleton.** Lockfile parsing, registry metadata checks, license bucketing, staleness/deprecation detection, a naive typosquat heuristic and minimal CycloneDX output work today. See [docs/ROADMAP.md](docs/ROADMAP.md) for the 3-month plan toward v0.1. Feedback and issues welcome — especially false positives.
+
+## Usage
+
+Requires Node.js >= 20. No install step needed to try it:
+
+```bash
+# in any npm project that has a package-lock.json
+npx dep-vitals            # once published; from source: node bin/dep-vitals.js
+
+# options
+node bin/dep-vitals.js --path ../my-app --format markdown
+node bin/dep-vitals.js --sbom sbom.json        # also write CycloneDX 1.5 SBOM
+node bin/dep-vitals.js --offline               # no network at all
+node bin/dep-vitals.js --fail-on warn          # stricter CI gate
+```
+
+Exit codes: `0` clean (per `--fail-on`), `1` findings at/above threshold, `2` error.
+
+## Checks (current skeleton)
+
+| Check | What it does | Severity |
+|---|---|---|
+| `license` | Buckets SPDX licenses: permissive / weak-copyleft / strong-copyleft / unknown; missing license = high | warn–high |
+| `maintenance` | Deprecated packages; no release for >1y (warn) / >2y (high) | warn–high |
+| `typosquat` | Levenshtein distance ≤2 from a seed list of popular packages | warn |
+
+Planned (see roadmap): license compatibility matrix, data-driven typosquat model, install-script & provenance checks, reproducibility hints, PyPI support.
+
+## Privacy model
+
+- Your `package.json` / lockfile **never leave your machine**.
+- The only network calls are public metadata lookups to `registry.npmjs.org` (one per unique package name). `--offline` disables even those.
+- No telemetry, no accounts, no API keys.
+
+## Development
+
+```bash
+git clone https://github.com/taichou1/dep-vitals   # repository going public soon
+cd dep-vitals
+node --test              # zero dev dependencies too
+node bin/dep-vitals.js --path test/fixtures --offline   # or point it at any npm project
+```
+
+The codebase is plain ESM JavaScript with JSDoc types — deliberately no build step, no transpiler, no dependency tree to audit.
+
+## Funding & AI disclosure
+
+This project is developed in the open as part of a public experiment applying to open-source funding programs (FUTO microgrants; NLnet CodeSupply). In the interest of transparency, matching NLnet's GenAI policy:
+
+- The initial v0.0.1 skeleton was written with AI assistance (human-reviewed and tested).
+- Any work funded by NLnet will be developed under their GenAI policy v2.0 (read-only AI use during development; human-written proposals).
+- Grant applications and their outcomes are tracked publicly.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
