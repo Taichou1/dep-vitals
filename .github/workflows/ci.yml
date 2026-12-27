@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      # Zero dependencies (dev included): no install step needed.
+      - name: Unit tests
+        run: node --test
+      - name: CLI smoke test (offline, fixture project)
+        run: node bin/dep-vitals.js --path test/fixtures --offline --fail-on never --sbom smoke-sbom.json
+      - name: Validate SBOM shape
+        run: |
+          node -e "
+            const s = require('./smoke-sbom.json');
+            if (s.bomFormat !== 'CycloneDX' || s.specVersion !== '1.5') throw new Error('bad SBOM header');
+            if (!Array.isArray(s.components) || s.components.length !== 3) throw new Error('bad components');
+            console.log('SBOM OK:', s.components.length, 'components');
+          "
