@@ -31,20 +31,25 @@ npx dep-vitals            # once published; from source: node bin/dep-vitals.js
 node bin/dep-vitals.js --path ../my-app --format markdown
 node bin/dep-vitals.js --sbom sbom.json        # also write CycloneDX 1.5 SBOM
 node bin/dep-vitals.js --offline               # no network at all
+node bin/dep-vitals.js --include-dev           # also check devDependencies
 node bin/dep-vitals.js --fail-on warn          # stricter CI gate
 ```
 
 Exit codes: `0` clean (per `--fail-on`), `1` findings at/above threshold, `2` error.
 
-## Checks (current skeleton)
+## Checks (v0.0.2-dev, M1 in progress)
 
 | Check | What it does | Severity |
 |---|---|---|
-| `license` | Buckets SPDX licenses: permissive / weak-copyleft / strong-copyleft / unknown; missing license = high | warn–high |
-| `maintenance` | Deprecated packages; no release for >1y (warn) / >2y (high) | warn–high |
-| `typosquat` | Levenshtein distance ≤2 from a seed list of popular packages | warn |
+| `license` | Full SPDX expression parsing (`OR` = least risky branch, `AND` = most risky, `WITH` exceptions); permissive / weak-copyleft / strong-copyleft / data-license buckets; missing license = high; platform binary variants grouped into one finding. Production deps by default. | warn–high |
+| `maintenance` | Deprecated packages (always, dev included); staleness only for production deps: >3y without release, suppressed when download volume shows a stable, widely-used package; >4y + low volume = possibly abandoned | warn–high |
+| `typosquat` | Length-scaled edit distance against popular packages, with download-volume sanity check (established packages are never flagged) | warn |
 
-Planned (see roadmap): license compatibility matrix, data-driven typosquat model, install-script & provenance checks, reproducibility hints, PyPI support.
+Registry lookups retry with backoff and cache to `~/.cache/dep-vitals` (24h TTL). Use `--include-dev` to also check devDependencies' licenses/staleness.
+
+Measured baseline & M1 targets: [docs/BASELINE-2026-12-27.md](docs/BASELINE-2026-12-27.md).
+
+Planned (see roadmap): license compatibility matrix, data-driven typosquat top-N, license-from-tarball fallback, install-script & provenance checks, PyPI support.
 
 ## Privacy model
 

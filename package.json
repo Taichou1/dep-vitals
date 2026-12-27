@@ -1,6 +1,6 @@
 {
   "name": "dep-vitals",
-  "version": "0.0.1",
+  "version": "0.0.2-dev",
   "description": "Zero-dependency supply-chain health check for npm projects: licenses, maintenance, typosquatting and CycloneDX SBOM. Local-only, no telemetry.",
   "type": "module",
   "bin": {

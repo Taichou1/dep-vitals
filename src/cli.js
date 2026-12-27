@@ -1,7 +1,7 @@
 import { parseArgs } from "node:util";
 import { writeFile } from "node:fs/promises";
 import { readProject } from "./lockfile.js";
-import { fetchMany } from "./registry.js";
+import { fetchMany, fetchDownloads } from "./registry.js";
 import { runChecks, typosquatFindings } from "./checks.js";
 import { toCycloneDX } from "./sbom.js";
 import { render } from "./report.js";
@@ -16,6 +16,8 @@ Options:
   --format <fmt>      console | json | markdown (default: console)
   --sbom <file>       Also write a CycloneDX 1.5 SBOM JSON to <file>
   --offline           Skip registry lookups (typosquat heuristic still runs)
+  --include-dev       Also run license/staleness checks on devDependencies
+                      (default: production only; deprecation always checked)
   --fail-on <level>   Exit 1 if findings at this level or worse: high | warn | never
                       (default: high)
   --help, --version
@@ -31,6 +33,7 @@ export async function run(argv) {
       format: { type: "string", default: "console" },
       sbom: { type: "string" },
       offline: { type: "boolean", default: false },
+      "include-dev": { type: "boolean", default: false },
       "fail-on": { type: "string", default: "high" },
       help: { type: "boolean", default: false },
       version: { type: "boolean", default: false }
@@ -38,7 +41,7 @@ export async function run(argv) {
   });
 
   if (values.help) { console.log(HELP); return; }
-  if (values.version) { console.log("0.0.1"); return; }
+  if (values.version) { console.log("0.0.2-dev"); return; }
   if (!["console", "json", "markdown"].includes(values.format)) {
     throw new Error(`unknown format "${values.format}"`);
   }
@@ -47,11 +50,15 @@ export async function run(argv) {
 
   let findings;
   if (values.offline) {
-    findings = typosquatFindings(deps.map((d) => d.name));
+    findings = await typosquatFindings(deps.map((d) => d.name), { offline: true });
   } else {
     const uniqueNames = [...new Set(deps.map((d) => d.name))];
     const meta = await fetchMany(uniqueNames);
-    findings = runChecks(deps, meta);
+    findings = await runChecks(deps, meta, {
+      includeDev: values["include-dev"],
+      offline: false,
+      getDownloads: fetchDownloads
+    });
   }
 
   const result = {

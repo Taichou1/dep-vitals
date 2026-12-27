@@ -15,7 +15,7 @@ export function toCycloneDX(deps, root) {
     version: 1,
     metadata: {
       timestamp: new Date().toISOString(),
-      tools: [{ vendor: "dep-vitals", name: "dep-vitals", version: "0.0.1" }],
+      tools: [{ vendor: "dep-vitals", name: "dep-vitals", version: "0.0.2-dev" }],
       component: {
         type: "application",
         name: root.name || "unknown",

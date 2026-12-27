@@ -24,7 +24,7 @@ function counts(findings) {
 function consoleReport({ project, deps, findings, offline }) {
   const c = counts(findings);
   const lines = [];
-  lines.push(paint("1", `dep-vitals 0.0.1 — ${project.name}@${project.version}`));
+  lines.push(paint("1", `dep-vitals 0.0.2-dev — ${project.name}@${project.version}`));
   lines.push(`${deps.length} locked packages${offline ? " (offline: metadata checks skipped)" : ""}`);
   lines.push("");
   if (!findings.length) {
