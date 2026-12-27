@@ -18,8 +18,8 @@
 - [x] node:test 单元测试
 - [x] README（英文为主 + 中文简介）+ AI 使用披露
 - [x] 创建公开 GitHub 仓库并推送（2026-12-27，github.com/taichou1/dep-vitals）
-- [ ] 加 GitHub Actions：CI 跑测试（手写，不用 AI 生成 workflow 以外的部分不受限）
-- [ ] 用自己的 3 个真实项目跑一遍，记录误报
+- [x] 加 GitHub Actions：CI 跑 node --test（Node 20/22）+ 离线冒烟 + SBOM 校验（2026-12-27）
+- [x] 用 3 个真实开源项目（axios/express/hexo，1797 个锁定包）跑基线：802 条发现中仅 30 条有效（3.7%），详见 [BASELINE-2026-12-27.md](BASELINE-2026-12-27.md)；M1 修复优先级与验收目标已据此确定
 
 ## M1 · 第 2–6 周：让检查值得信任
 
