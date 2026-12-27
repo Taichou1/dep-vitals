@@ -17,7 +17,7 @@
 - [x] 零依赖 ESM 骨架：lockfile 解析、registry 元数据、许可证分桶、维护状态、typosquat 启发式、CycloneDX 1.5 最小输出
 - [x] node:test 单元测试
 - [x] README（英文为主 + 中文简介）+ AI 使用披露
-- [ ] 创建公开 GitHub 仓库并推送（等作者确认）
+- [x] 创建公开 GitHub 仓库并推送（2026-12-27，github.com/taichou1/dep-vitals）
 - [ ] 加 GitHub Actions：CI 跑测试（手写，不用 AI 生成 workflow 以外的部分不受限）
 - [ ] 用自己的 3 个真实项目跑一遍，记录误报
 

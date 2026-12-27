@@ -55,7 +55,7 @@ Planned (see roadmap): license compatibility matrix, data-driven typosquat model
 ## Development
 
 ```bash
-git clone https://github.com/taichou1/dep-vitals   # repository going public soon
+git clone https://github.com/taichou1/dep-vitals
 cd dep-vitals
 node --test              # zero dev dependencies too
 node bin/dep-vitals.js --path test/fixtures --offline   # or point it at any npm project
