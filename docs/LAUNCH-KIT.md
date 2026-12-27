@@ -115,6 +115,8 @@
 > ```
 >
 > (npm registry listing is pending account 2FA setup; the GitHub install above works today. Once listed: `npx dep-vitals`.)
+> If the shorthand fails on your machine, the verified fallback is:
+> `npm install https://github.com/taichou1/dep-vitals/archive/refs/tags/v0.1.0.tar.gz`
 >
 > Transparency: I benchmarked it on axios/express/hexo and published both the ugly first result (802 findings, 3.7% precision) and the reworked one (30 findings, all real deprecations). Reports are in docs/.
 >
@@ -130,10 +132,36 @@
 
 ---
 
+## 三点五、V2EX 文案（中文，分享创造节点）
+
+**标题**：
+
+> [开源] dep-vitals：零依赖的 npm 依赖供应链体检 CLI，本地运行不上传代码
+
+**正文**：
+
+> 做了个小工具，给 npm 项目做依赖体检，补 npm audit 不管的那几件事：
+>
+> - 许可证风险：完整解析 SPDX 表达式，`(MIT OR Apache-2.0)` 这种双许可不会误报
+> - 废弃/停滞依赖：结合下载量区分「稳定完成态」和「真废弃」，不狼来了
+> - 仿冒包（typosquat）检测：带流行度校验，不会把 vitest 当成 vite 的仿冒
+> - 一键导出 CycloneDX 1.5 SBOM（欧盟 CRA 合规要用）
+>
+> 两个坚持：**工具自身零依赖**（供应链工具自己拖 200 个依赖说不过去）；**纯本地运行**，lockfile 绝不上传，只查公开的 registry 元数据，`--offline` 连这个都关掉。
+>
+> 透明起见：我在 axios/express/hexo 三个项目（1797 个锁定包）上跑了基线，第一版 802 条发现只有 3.7% 是真的——把这份难看的报告公开后重构了检查逻辑，现在 30 条发现全部是 registry 确认的废弃包，零误报。两份报告都在仓库 docs/ 里。
+>
+> 试用（不用安装）：`npx github:taichou1/dep-vitals`，在任何有 package-lock.json 的项目里跑。
+> 仓库：https://github.com/taichou1/dep-vitals （MIT）
+>
+> 背景：这是一个「个人 + AI 申请开源资助」的公开实验，路线图和申请进度都公开。初版骨架有 AI 辅助（README 已披露）。欢迎拍砖，尤其欢迎误报案例。
+
+**提示**：V2EX 注册后在「分享创造」节点发帖；账号太新可能受限，先回复几个帖子养一两天；发布时间北京时间晚 8–10 点。
+
 ## 四、节奏建议
 
-1. 先完成检查清单 A–C（账号 + 打包验证），发布 v0.1.0
-2. 发布当天：Show HN（北京时间晚 9 点档）
-3. 次日：r/node（避免同一天双发分散精力）
-4. 第 3 天：V2EX / 掘金中文版
-5. 一周后：收集外部 issue 数、npx 下载量，更新看板与路线图——这些数字就是 FUTO 邮件和 NLnet 提案里的「用户证据」
+1. v0.1.0 已在 GitHub 发布（tag 已推）；npm 注册待 2FA，不阻塞发帖
+2. 第 1 天：V2EX 分享创造（中文、门槛低、反馈快，先练手）
+3. 第 2–3 天：Show HN（北京时间晚 9 点档，英文主战场）
+4. 第 4 天：r/node（新账号可能被 automod 拦，被拦就申诉或改 r/javascript）
+5. 一周后：收集外部 issue 数、试用反馈，更新看板与路线图——这些数字就是 FUTO 邮件和 NLnet 提案里的「用户证据」
