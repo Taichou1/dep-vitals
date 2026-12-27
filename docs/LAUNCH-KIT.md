@@ -73,6 +73,8 @@
 >
 > Current limits: npm only, seed-list typosquat heuristic, no CVE data (use alongside npm audit), no tarball license fallback yet.
 >
+> Try it (no install): `npx github:taichou1/dep-vitals` in any project with a package-lock.json.
+>
 > Repo: https://github.com/taichou1/dep-vitals
 >
 > This is part of a public experiment applying to open-source funding (FUTO, NLnet); the roadmap and grant tracking are public too. AI disclosure: the initial skeleton was AI-assisted (human-reviewed/tested); any NLnet-funded work follows their GenAI policy.
@@ -107,10 +109,12 @@
 > It has **zero dependencies itself** and never uploads your project data.
 >
 > ```
-> npx dep-vitals            # in any project with a package-lock.json
-> npx dep-vitals --sbom sbom.json
-> npx dep-vitals --offline
+> npx github:taichou1/dep-vitals            # in any project with a package-lock.json
+> npx github:taichou1/dep-vitals --sbom sbom.json
+> npx github:taichou1/dep-vitals --offline
 > ```
+>
+> (npm registry listing is pending account 2FA setup; the GitHub install above works today. Once listed: `npx dep-vitals`.)
 >
 > Transparency: I benchmarked it on axios/express/hexo and published both the ugly first result (802 findings, 3.7% precision) and the reworked one (30 findings, all real deprecations). Reports are in docs/.
 >
